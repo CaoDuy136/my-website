@@ -1,0 +1,490 @@
+% !TEX program = pdflatex
+% Báo cáo Dự án Aogiaitri.vn - Biên dịch trực tiếp trên Overleaf (pdfLaTeX)
+\documentclass[12pt,a4paper]{report}
+
+% ===== GÓI TIẾNG VIỆT & CẤU HÌNH TRANG =====
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3.0cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ===== GÓI ĐỒ HỌA, BẢNG BIỂU, MÃ NGUỒN, LIÊN KẾT =====
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+% ===== BẢNG MÀU TỐI GIẢN AOGIAITRI.VN =====
+\definecolor{olivebrand}{HTML}{4A5D4E}
+\definecolor{charcoal}{HTML}{18181B}
+\definecolor{ivorybg}{HTML}{FAF9F6}
+\definecolor{codebg}{HTML}{F4F4F5}
+\definecolor{codeborder}{HTML}{D4D4D8}
+
+% ===== CẤU HÌNH LISTINGS (CODE BLOCKS) =====
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeborder},
+  basicstyle=\ttfamily\footnotesize\color{charcoal},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=2,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  xleftmargin=14pt,
+  framexleftmargin=10pt,
+  aboveskip=10pt,
+  belowskip=10pt
+}
+
+% ===== HEADER & FOOTER =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{Báo cáo Dự án: Ứng dụng Thương mại Điện tử Aogiaitri.vn}}
+\fancyhead[R]{\small\textcolor{gray}{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== CỘT BẢNG TỰ ĐỘNG XUỐNG DÒNG =====
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ==================== TRANG BÌA ====================
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=2pt, color=olivebrand]
+      ([xshift=1.5cm,yshift=-1.5cm]current page.north west)
+      rectangle
+      ([xshift=-1.5cm,yshift=1.5cm]current page.south east);
+    \draw[line width=0.6pt, color=olivebrand]
+      ([xshift=1.7cm,yshift=-1.7cm]current page.north west)
+      rectangle
+      ([xshift=-1.7cm,yshift=1.7cm]current page.south east);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{0.8cm}
+  {\large \textbf{TRƯỜNG ĐẠI HỌC / ĐƠN VỊ ĐÀO TẠO}}\\[0.25cm]
+  {\normalsize \textbf{KHOA CÔNG NGHỆ THÔNG TIN}}\\[2.2cm]
+
+  {\Large \textbf{\textcolor{olivebrand}{BÁO CÁO ĐỒ ÁN / DỰ ÁN THỰC TẾ}}}\\[0.8cm]
+
+  \rule{\textwidth}{1.2pt}\\[0.5cm]
+  {\LARGE \textbf{XÂY DỰNG ỨNG DỤNG WEB THƯƠNG MẠI ĐIỆN TỬ}}\\[0.3cm]
+  {\LARGE \textbf{BÁN ÁO THỜI TRANG GIẢI TRÍ AOGIAITRI.VN}}\\[0.3cm]
+  {\large \textit{(Sử dụng Next.js 15 App Router, TypeScript, Tailwind CSS và Supabase)}}\\[0.4cm]
+  \rule{\textwidth}{1.2pt}\\[2.2cm]
+
+  \begin{flushleft}
+    \hspace{2.2cm}
+    \begin{tabular}{@{}L{4.5cm}L{7.5cm}@{}}
+      \textbf{Giảng viên hướng dẫn:} & \textit{[Điền tên giảng viên]} \\[0.35cm]
+      \textbf{Sinh viên thực hiện:}  & \textit{[Điền họ và tên sinh viên]} \\[0.35cm]
+      \textbf{Mã số sinh viên:}      & \textit{[Điền MSSV]} \\[0.35cm]
+      \textbf{Lớp / Học phần:}       & \textit{[Điền lớp / mã học phần]} \\[0.35cm]
+      \textbf{Dự án Supabase:}       & \texttt{aogiaitri-vn} (\texttt{ap-southeast-1}) \\
+    \end{tabular}
+  \end{flushleft}
+
+  \vfill
+  {\normalsize \textbf{TP. Hồ Chí Minh / Hà Nội --- Tháng 12 năm 2026}}
+\end{titlepage}
+
+% ==================== MỤC LỤC & DANH MỤC ====================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% CHƯƠNG 1
+% ==============================================================================
+\chapter{Xác định đề tài và lựa chọn phương án kỹ thuật}
+
+\section{Bối cảnh và lý do chọn đề tài}
+Thị trường thời trang streetwear và áo in họa tiết chủ đề giải trí thể thao (Hoodie, áo dài tay, áo thun T-shirt tay ngắn) tại Việt Nam đang phát triển mạnh, tập trung chủ yếu ở tệp khách hàng trẻ sử dụng đa thiết bị từ điện thoại di động ($\approx 390\text{px}$) đến máy tính để bàn ($\approx 1440\text{px}$). Thực tế cho thấy nhiều cửa hàng nhỏ lẻ vẫn tiếp nhận đơn thủ công qua tin nhắn mạng xã hội, dẫn tới các hạn chế lớn:
+\begin{itemize}[leftmargin=*]
+  \item Khách hàng khó tìm kiếm và lọc nhanh theo danh mục, kích cỡ còn hàng (\texttt{S}, \texttt{M}, \texttt{L}, \texttt{XL}), màu sắc và khoảng giá.
+  \item Dễ xảy ra tình trạng bán vượt tồn kho (\textit{overselling}) khi nhiều khách hàng cùng đặt một biến thể SKU (màu sắc + kích cỡ).
+  \item Thiếu hệ thống xác thực tài khoản để khách theo dõi lịch sử đơn hàng và thiếu bảng quản trị an toàn để cập nhật trạng thái đơn, điều chỉnh tồn kho hoặc đăng tải sản phẩm mới.
+\end{itemize}
+
+\section{Mục tiêu của đề tài}
+Đề tài hướng tới xây dựng hoàn chỉnh ứng dụng web thương mại điện tử chuyên bán áo mang thương hiệu \textbf{Aogiaitri.vn} (giao diện tiếng Việt, đơn vị tiền tệ VNĐ) với các mục tiêu cốt lõi:
+\begin{enumerate}[leftmargin=*]
+  \item Thiết kế giao diện tối giản hiện đại với bảng màu đồng nhất: nền trắng ngà (\texttt{\#FAF9F6}), chữ đen than (\texttt{\#18181B}) và một màu nhấn duy nhất xanh olive (\texttt{\#4A5D4E}).
+  \item Cung cấp đầy đủ trải nghiệm mua hàng đầu-cuối: duyệt danh mục, lọc đa điều kiện đồng bộ URL, xem chi tiết biến thể SKU kèm bảng hướng dẫn chọn size, giỏ hàng dạng Drawer và toàn trang, áp mã giảm giá, thanh toán COD/Chuyển khoản QR và xác nhận đơn hàng.
+  \item Vận hành trên cơ sở dữ liệu quan hệ thực tế PostgreSQL (Supabase) với cơ chế phân quyền Row Level Security (RLS), hàm đặt hàng giao dịch nguyên tử (\textit{atomic transaction}), xác thực SSR và lưu trữ ảnh trên Supabase Storage.
+  \item Tự động hóa quy trình kiểm tra tĩnh và đóng gói sản phẩm bằng GitHub Actions CI.
+\end{enumerate}
+
+\section{So sánh và lựa chọn phương án kỹ thuật}
+Bảng~\ref{tab:tech-choice} tóm tắt các quyết định công nghệ và lý do lựa chọn cho dự án \textbf{Aogiaitri.vn}.
+
+\begin{table}[H]
+\centering
+\caption{Lựa chọn phương án kỹ thuật cho hệ thống Aogiaitri.vn}
+\label{tab:tech-choice}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{4.0cm}X@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Công nghệ chọn} & \textbf{Lý do lựa chọn} \\
+\midrule
+Framework Web & Next.js 15 (App Router) + React 19 & Hỗ trợ kết hợp Server/Client Components, Route Handlers, Middleware bảo vệ phiên đăng nhập và tối ưu SEO cho trang sản phẩm. \\
+Ngôn ngữ & TypeScript (\texttt{strict: true}) & Kiểm soát chặt kiểu dữ liệu từ thực thể CSDL đến giao diện, phát hiện sớm lỗi ngay lúc biên dịch. \\
+Giao diện \& Icon & Tailwind CSS + Lucide React & Giữ bundle nhẹ, dễ tùy biến hệ màu tối giản và đảm bảo responsive không tràn ngang ở 390px và 1440px. \\
+Quản lý trạng thái & Zustand + middleware \texttt{persist} & Lưu bền vững giỏ hàng cục bộ trong \texttt{localStorage} để khách chưa đăng nhập vẫn thêm giỏ nhanh chóng. \\
+Kiểm tra dữ liệu & Zod & Validate form thanh toán (đặc biệt SĐT Việt Nam 10 chữ số bắt đầu bằng 0) và form quản trị với thông báo lỗi tiếng Việt tự nhiên. \\
+Backend \& CSDL & Supabase (PostgreSQL 17, Auth, Storage) & Cung cấp CSDL quan hệ chuẩn mực, bảo mật tầng hàng RLS, RPC khóa dòng chống bán quá tồn kho, Auth SSR và bucket lưu ảnh sản phẩm. \\
+Tự động hóa CI & GitHub Actions & Chạy tự động \texttt{npm ci}, \texttt{lint}, \texttt{tsc --noEmit} và \texttt{next build} khi push/PR vào nhánh \texttt{main}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kiến trúc tổng thể hệ thống}
+Hình~\ref{fig:architecture} minh họa luồng tương tác giữa trình duyệt người dùng, tầng Middleware/Next.js App Router và các dịch vụ nền tảng của Supabase Cloud.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.1cm and 1.2cm,
+  box/.style={rectangle, rounded corners=5pt, draw=olivebrand, thick, fill=ivorybg, text width=3.2cm, align=center, minimum height=1.1cm, font=\small},
+  subbox/.style={rectangle, rounded corners=4pt, draw=charcoal!60, fill=white, text width=3.1cm, align=center, minimum height=0.85cm, font=\footnotesize},
+  arrow/.style={-{Stealth[length=6pt]}, thick, color=charcoal!80}
+]
+  \node[box] (client) {\textbf{Trình duyệt}\\(Desktop 1440px /\\Mobile 390px)};
+  \node[box, right=1.3cm of client] (mw) {\textbf{Next.js Middleware}\\(\texttt{getClaims()},\\bảo vệ route)};
+  \node[box, right=1.3cm of mw] (app) {\textbf{Next.js 15 App}\\(12 Route +\\Zustand Store)};
+
+  \node[subbox, below=1.4cm of app] (db) {\textbf{PostgreSQL 17}\\6 bảng + RLS +\\\texttt{place\_order} RPC};
+  \node[subbox, left=0.8cm of db] (auth) {\textbf{Supabase Auth}\\PKCE + JWT Cookie};
+  \node[subbox, right=0.8cm of db] (storage) {\textbf{Supabase Storage}\\Bucket \texttt{product-images}};
+
+  \begin{scope}[on background layer]
+    \node[draw=olivebrand, dashed, rounded corners=6pt, fill=olivebrand!6, fit=(auth)(db)(storage), inner sep=10pt, label={[font=\small\bfseries\color{olivebrand}]below:Supabase Cloud (Region ap-southeast-1)}] {};
+  \end{scope}
+
+  \draw[arrow] (client) -- (mw);
+  \draw[arrow] (mw) -- (app);
+  \draw[arrow] (app) -- (db);
+  \draw[arrow] (mw) |- (auth);
+  \draw[arrow] (app) -- (auth);
+  \draw[arrow] (app) -- (storage);
+\end{tikzpicture}
+\caption{Sơ đồ kiến trúc tổng thể ứng dụng Aogiaitri.vn}
+\label{fig:architecture}
+\end{figure}
+
+% ==============================================================================
+% CHƯƠNG 2
+% ==============================================================================
+\chapter{Tìm hiểu nền tảng công nghệ}
+
+\section{Next.js 15 App Router và Middleware}
+Next.js 15 tổ chức định tuyến theo hệ thống tệp trong thư mục \texttt{src/app/}, cho phép kết hợp mượt mà trang tĩnh (\textit{Static Prerendering}) với trang động (\textit{Dynamic SSR}). Tệp \texttt{src/middleware.ts} chạy trước mỗi yêu cầu đến máy chủ nhằm:
+\begin{itemize}[leftmargin=*]
+  \item Làm mới mã phiên Supabase và chuyển tiếp đầy đủ cookie cùng tiêu đề chống cache (\texttt{Cache-Control: private, no-store}) cho các tuyến cần xác thực.
+  \item Chặn truy cập chưa đăng nhập vào \texttt{/tai-khoan} và \texttt{/admin}, tự động điều hướng về \texttt{/dang-nhap?next=...}.
+\end{itemize}
+
+\section{TypeScript Strict, Tailwind CSS và Zod}
+Chế độ \texttt{strict: true} trong TypeScript ép buộc kiểm tra chặt giá trị \texttt{null}/\texttt{undefined} và tính nhất quán của toàn bộ dữ liệu sản phẩm, biến thể và đơn hàng. Tailwind CSS giúp triển khai hệ thống màu thương hiệu (\texttt{ivory}, \texttt{charcoal}, \texttt{olive}) nhất quán qua \texttt{tailwind.config.ts}. Thư viện \textbf{Zod} được dùng để kiểm tra schema đầu vào ở cả form thanh toán (kiểm tra biểu thức chính quy \texttt{/\^{}0\textbackslash d\{9\}\$/} cho số điện thoại Việt Nam) và form tạo sản phẩm mới tại trang quản trị.
+
+\section{Zustand với Middleware Persist}
+Zustand là thư viện quản lý state gọn nhẹ, không cần bọc nhiều lớp Context Provider. Kết hợp middleware \texttt{persist}, giỏ hàng và mã giảm giá của khách được lưu bền vững vào \texttt{localStorage} dưới khóa \texttt{aogiaitri-cart-storage-v3}, đồng thời tự đồng bộ danh mục sản phẩm, tồn kho và trạng thái đăng nhập trực tiếp từ Supabase qua component \texttt{SupabaseBootstrap}.
+
+\section{Nền tảng Supabase (PostgreSQL, RLS, Auth SSR và Storage)}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Xác thực SSR với \texttt{@supabase/ssr}:} Sử dụng luồng PKCE lưu token trong cookie thay vì \texttt{localStorage}. Phía máy chủ gọi \texttt{supabase.auth.getClaims()} để xác minh chữ ký JWT thay vì dùng \texttt{getSession()} vốn không kiểm chứng chữ ký.
+  \item \textbf{Row Level Security (RLS):} Bật RLS trên 100\% bảng trong schema \texttt{public}. Để tránh lỗi bảo mật leo thang đặc quyền, hệ thống tuyệt đối không dùng \texttt{user\_metadata} trong chính sách phân quyền mà lưu cột \texttt{role} trong bảng \texttt{public.profiles}, kết hợp hàm \texttt{private.is\_admin()} đặt trong schema \texttt{private} (không phơi bày ra REST Data API). Các hàm \texttt{auth.uid()} trong policy được bọc dạng \texttt{(select auth.uid())} để Postgres chỉ đánh giá một lần mỗi truy vấn.
+  \item \textbf{Hàm giao dịch nguyên tử (\texttt{place\_order} RPC):} Toàn bộ quá trình xác thực giá, tính chiết khấu mã giảm giá, khóa dòng tồn kho bằng \texttt{SELECT ... FOR UPDATE}, trừ tồn kho và ghi bảng \texttt{orders}/\texttt{order\_items} diễn ra trong một giao dịch duy nhất phía cơ sở dữ liệu.
+  \item \textbf{Supabase Storage:} Bucket \texttt{product-images} cho phép đọc công khai và giới hạn quyền \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE} chỉ cho tài khoản Admin (hỗ trợ đầy đủ thao tác \texttt{upsert} ảnh JPG/PNG/WebP tối đa 5MB).
+\end{itemize}
+
+% ==============================================================================
+% CHƯƠNG 3
+% ==============================================================================
+\chapter{Khoanh vùng phạm vi thực hiện}
+
+\section{Chức năng trong phạm vi (In-scope)}
+\subsection{Phân hệ Khách hàng (Storefront)}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Điều hướng \& Bố cục dùng chung:} Header cố định gồm logo \textbf{Aogiaitri.vn}, liên kết 4 danh mục nhanh, ô tìm kiếm, nút Tài khoản/Đăng nhập, liên kết Quản trị, biểu tượng giỏ hàng kèm badge số lượng và Mobile Drawer mượt mà tại viewport 390px.
+  \item \textbf{Trang chủ (\texttt{/}):} Hero lookbook 4 mẫu Hoodie nổi bật, lưới 4 danh mục áo, khu vực Sản phẩm bán chạy, Sản phẩm mới về và khối cam kết dịch vụ (đổi size 30 ngày, miễn phí vận chuyển đơn từ 500.000\,đ, hỗ trợ kiểm hàng).
+  \item \textbf{Danh sách \& Lọc (\texttt{/san-pham}):} Tìm kiếm theo từ khóa, lọc đa điều kiện (danh mục, size còn hàng, màu sắc, khoảng giá), sắp xếp 4 tiêu chí, đồng bộ toàn bộ bộ lọc vào query params trên URL và hiển thị trạng thái trống kèm nút ``Xóa bộ lọc''.
+  \item \textbf{Chi tiết sản phẩm (\texttt{/san-pham/[slug]}):} Gallery ảnh đổi theo màu sắc, chọn biến thể màu + size theo SKU (tự vô hiệu hóa kèm nhãn ``Hết hàng'' khi \texttt{stock = 0}), modal bảng hướng dẫn chọn size theo chiều cao/cân nặng, chọn số lượng không vượt tồn kho, danh sách sản phẩm liên quan.
+  \item \textbf{Giỏ hàng (Cart Drawer \& \texttt{/gio-hang}):} Tăng/giảm theo tồn kho thực tế, xóa món, thanh tiến độ freeship 500.000\,đ, áp mã giảm giá (\texttt{GIAM10}, \texttt{FREESHIP}) có thông báo lỗi cụ thể khi nhập sai hoặc mã hết hạn (\texttt{HETTHOIHAN}).
+  \item \textbf{Thanh toán (\texttt{/thanh-toan}) \& Xác nhận đơn (\texttt{/don-hang/[code]}):} Form giao hàng validate bằng Zod, hỗ trợ thanh toán COD và Chuyển khoản ngân hàng (QR mô phỏng), gọi RPC đặt hàng trừ tồn kho thật, sinh mã \texttt{AGT-2026xxxx} kèm \texttt{receipt\_token} bảo vệ quyền riêng tư cho khách vãng lai.
+  \item \textbf{Tài khoản (\texttt{/dang-nhap}, \texttt{/dang-ky}, \texttt{/tai-khoan}):} Đăng ký, đăng nhập, cập nhật họ tên/SĐT cá nhân và xem lịch sử đơn hàng của riêng tài khoản.
+\end{itemize}
+
+\subsection{Phân hệ Quản trị (\texttt{/admin})}
+\begin{itemize}[leftmargin=*]
+  \item Bảo vệ 2 lớp bởi Middleware đăng nhập và RLS kiểm tra vai trò \texttt{admin}.
+  \item Thống kê nhanh: tổng đơn hàng, doanh thu ước tính (loại trừ đơn đã hủy), số biến thể sắp hết hàng ($\le 3$).
+  \item Quản lý đơn hàng: chuyển trạng thái theo quy trình \textit{Chờ xác nhận $\rightarrow$ Đang giao $\rightarrow$ Hoàn tất / Hủy}.
+  \item Quản lý sản phẩm: thêm mẫu áo mới kèm tải ảnh trực tiếp lên Supabase Storage (\texttt{product-images}) và chỉnh sửa nhanh giá bán/tồn kho từng SKU.
+\end{itemize}
+
+\section{Chức năng ngoài phạm vi (Out-of-scope)}
+\begin{itemize}[leftmargin=*]
+  \item Kết nối cổng thanh toán trực tuyến thu tiền thật (VNPay, MoMo, SePay webhook).
+  \item Kết nối API vận chuyển bên thứ ba (GHN, GHTK) để tạo và theo dõi mã vận đơn tự động.
+  \item Tính năng đánh giá sản phẩm, quản lý đa kho hàng và hoàn tiền tự động.
+\end{itemize}
+
+\section{Danh sách Route và Thiết kế Cơ sở dữ liệu}
+Bảng~\ref{tab:routes} liệt kê 11 tuyến đường nghiệp vụ đã xây dựng và Bảng~\ref{tab:db-schema} mô tả 6 bảng dữ liệu chính trong PostgreSQL kèm cơ chế RLS.
+
+\begin{table}[H]
+\centering
+\caption{Danh sách các tuyến đường (Routes) trong ứng dụng Aogiaitri.vn}
+\label{tab:routes}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}L{3.8cm}L{2.5cm}X@{}}
+\toprule
+\textbf{Đường dẫn} & \textbf{Quyền truy cập} & \textbf{Chức năng chính} \\
+\midrule
+\texttt{/} & Công khai & Trang chủ: Hero lookbook, 4 danh mục, bán chạy, mới về, cam kết. \\
+\texttt{/san-pham} & Công khai & Danh sách \& lọc đa điều kiện đồng bộ URL query params. \\
+\texttt{/san-pham/[slug]} & Công khai & Chi tiết áo, gallery ảnh theo màu, chọn SKU, modal chọn size. \\
+\texttt{/gio-hang} & Công khai & Quản lý giỏ hàng toàn trang, áp mã giảm giá, tính phí ship. \\
+\texttt{/thanh-toan} & Công khai & Nhập địa chỉ (Zod), chọn COD/QR, gọi RPC \texttt{place\_order}. \\
+\texttt{/don-hang/[code]} & Chủ đơn / Token & Xác nhận chi tiết đơn hàng bảo vệ bởi \texttt{get\_order\_receipt}. \\
+\texttt{/dang-nhap}, \texttt{/dang-ky} & Công khai & Đăng nhập, đăng ký tài khoản qua Supabase Auth. \\
+\texttt{/auth/callback} & Công khai & Route Handler trao đổi mã PKCE xác nhận email. \\
+\texttt{/tai-khoan} & Đã đăng nhập & Quản lý hồ sơ cá nhân và lịch sử đơn hàng của khách. \\
+\texttt{/admin} & Quản trị viên & Thống kê, quản lý đơn hàng, sửa giá/tồn kho và upload ảnh. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Thiết kế 6 bảng cơ sở dữ liệu PostgreSQL và chính sách RLS}
+\label{tab:db-schema}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{4.8cm}X@{}}
+\toprule
+\textbf{Tên bảng} & \textbf{Các cột chính} & \textbf{Chính sách RLS \& Ghi chú} \\
+\midrule
+\texttt{profiles} & \texttt{id (PK/FK)}, \texttt{email}, \texttt{full\_name}, \texttt{phone}, \texttt{role} & Tự tạo bằng trigger khi đăng ký; chỉ chủ tài khoản hoặc Admin đọc; chặn tự sửa cột \texttt{role}. \\
+\texttt{products} & \texttt{id (PK)}, \texttt{slug (UK)}, \texttt{name}, \texttt{category}, \texttt{original\_price}, \texttt{sale\_price}, \texttt{colors (jsonb)} & Đọc công khai (\texttt{anon}, \texttt{authenticated}); chỉ Admin được thêm/sửa/xóa. \\
+\texttt{product\_variants} & \texttt{id (PK)}, \texttt{product\_id (FK)}, \texttt{sku (UK)}, \texttt{color\_slug}, \texttt{size}, \texttt{stock} & Đọc công khai; chỉ Admin cập nhật trực tiếp hoặc trừ nguyên tử qua \texttt{place\_order}. \\
+\texttt{coupons} & \texttt{code (PK)}, \texttt{type}, \texttt{value}, \texttt{max\_discount}, \texttt{active} & Đọc công khai; chỉ Admin quản trị. Đã nạp \texttt{GIAM10}, \texttt{FREESHIP}, \texttt{HETTHOIHAN}. \\
+\texttt{orders} & \texttt{id (PK)}, \texttt{code (UK)}, \texttt{receipt\_token}, \texttt{user\_id}, \texttt{status}, \texttt{total} & Chỉ chủ đơn (\texttt{user\_id = auth.uid()}) hoặc Admin được \texttt{SELECT}; chỉ Admin được \texttt{UPDATE}. \\
+\texttt{order\_items} & \texttt{id (PK)}, \texttt{order\_id (FK)}, \texttt{variant\_id (FK)}, \texttt{product\_id (FK)}, \texttt{unit\_price}, \texttt{quantity} & Kế thừa quyền đọc theo bảng \texttt{orders}; đánh đầy đủ index trên toàn bộ khóa ngoại. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+% CHƯƠNG 4
+% ==============================================================================
+\chapter{Thực hiện trong phạm vi xác định}
+
+\section{Cấu trúc thư mục mã nguồn}
+Dự án được tổ chức rõ ràng theo kiến trúc phân lớp trong thư mục \texttt{d:\textbackslash Project 1}:
+\begin{lstlisting}[language=bash, numbers=none]
+d:\Project 1\
+|-- .env.example
+|-- .github/workflows/web-ci.yml
+|-- public/images/sachthethao/       # 101 anh san pham that (khong vo anh)
+`-- src/
+    |-- middleware.ts                # Bao ve /tai-khoan, /admin bang getClaims()
+    |-- types/index.ts               # Dinh nghia TypeScript strict
+    |-- lib/
+    |   |-- data/                    # products.ts (25 mau ao), coupons.ts, repository.ts
+    |   |-- store/useShopStore.ts    # Zustand store + persist localStorage
+    |   |-- supabase/                # client.ts, server.ts, middleware.ts, db.ts
+    |   |-- format.ts                # Format VND, tinh giam gia & phi ship
+    |   `-- validation.ts            # Schema Zod cho checkout & admin
+    |-- components/
+    |   |-- ui/                      # Button, Badge, Modal, ToastContainer, EmptyState
+    |   |-- layout/                  # Header (+ Mobile Drawer 390px), Footer
+    |   |-- product/                 # ProductCard, ProductListingClient, SizeGuideModal
+    |   |-- cart/                    # CartDrawer, CouponBox
+    |   `-- providers/               # SupabaseBootstrap (dong bo DB & Auth)
+    `-- app/                         # 12 route theo Next.js App Router
+\end{lstlisting}
+
+\section{Dữ liệu sản phẩm thực tế và đồng bộ Supabase}
+Hệ thống tích hợp trọn bộ \textbf{25 mẫu áo thực tế} cùng \textbf{172 biến thể màu/size/SKU} và \textbf{101 ảnh chất lượng gốc} (gồm ảnh lookbook mặt lưng/ngực và ảnh studio mặt trước/sau) chia thành 4 nhóm:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Hoodie (\texttt{649.000\,đ}, 7 mẫu):} Sugoi Cristiano, I'M BACK, BOAT OF ALL TIME, ARRC Sakura, Messi Kimochi, 650 Miami Pink, Chick n' Coffee.
+  \item \textbf{Áo dài tay (\texttt{359.000\,đ}, 7 mẫu --- Trắng Ngà \& Đen Than):} Đầy đủ 7 thiết kế nêu trên.
+  \item \textbf{T-shirt tay ngắn (\texttt{349.000\,đ}, 7 mẫu --- Đen Than \& Trắng Ngà):} Đầy đủ 7 thiết kế nêu trên.
+  \item \textbf{Áo thun Classic (\texttt{329.000\,đ}, 4 mẫu):} 650 Last Dance, CTD Viking, CHUATAYDAU, Độc Tài -- le Dictateur.
+\end{itemize}
+
+\section{Các đoạn mã triển khai tiêu biểu}
+
+\subsection{Bảo vệ route bằng Supabase Auth Middleware (\texttt{getClaims()})}
+\begin{lstlisting}[language=Java, caption={Xác thực phiên và bảo vệ tuyến \texttt{/admin}, \texttt{/tai-khoan} trong \texttt{src/lib/supabase/middleware.ts}}]
+const { data } = await supabase.auth.getClaims();
+const claims = data?.claims;
+
+const pathname = request.nextUrl.pathname;
+const isProtected = ["/tai-khoan", "/admin"].some(
+  (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+);
+
+if (!claims && isProtected) {
+  const loginUrl = request.nextUrl.clone();
+  loginUrl.pathname = "/dang-nhap";
+  loginUrl.searchParams.set("next", pathname);
+  const redirectResponse = NextResponse.redirect(loginUrl);
+  for (const cookie of supabaseResponse.cookies.getAll()) {
+    redirectResponse.cookies.set(cookie);
+  }
+  redirectResponse.headers.set("Cache-Control", "private, no-store");
+  return redirectResponse;
+}
+\end{lstlisting}
+
+\subsection{Chính sách RLS chống leo thang đặc quyền và khóa dòng tồn kho}
+\begin{lstlisting}[language=SQL, caption={Hàm kiểm tra quyền Admin trong schema \texttt{private} và RLS bảo vệ bảng \texttt{orders}}]
+create or replace function private.is_admin()
+returns boolean language sql stable security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid()) and role = 'admin'
+  );
+$$;
+
+create policy "orders_select_own_or_admin"
+  on public.orders for select to authenticated
+  using ((select auth.uid()) = user_id or (select private.is_admin()));
+\end{lstlisting}
+
+\subsection{Tự động hóa kiểm tra CI bằng GitHub Actions}
+Tệp \texttt{.github/workflows/web-ci.yml} được cấu hình với quyền tối thiểu \texttt{permissions: contents: read}, tự động kích hoạt khi \texttt{push} hoặc tạo \texttt{pull\_request} vào nhánh \texttt{main}, sử dụng Node.js 22 và lần lượt thực thi \texttt{npm ci}, \texttt{npm run lint}, \texttt{npx tsc --noEmit} và \texttt{npm run build}.
+
+% ==============================================================================
+% CHƯƠNG 5
+% ==============================================================================
+\chapter{Kiểm thử hệ thống}
+
+\section{Kiểm thử tĩnh, biên dịch và cơ sở dữ liệu}
+Bảng~\ref{tab:static-test} tổng hợp kết quả kiểm tra tĩnh, đóng gói production và kiểm định cơ sở dữ liệu Supabase.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả kiểm thử tĩnh, Build và Database Advisors}
+\label{tab:static-test}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}L{3.8cm}X@{}}
+\toprule
+\textbf{Hạng mục kiểm thử} & \textbf{Công cụ / Lệnh} & \textbf{Kết quả đạt được} \\
+\midrule
+Kiểm tra quy tắc mã nguồn & \texttt{npm run lint} & \textbf{PASS} --- 0 lỗi, 0 cảnh báo. \\
+Kiểm tra kiểu TypeScript & \texttt{npx tsc --noEmit} & \textbf{PASS} --- 0 lỗi kiểu dữ liệu. \\
+Đóng gói Production Build & \texttt{npm run build} & \textbf{PASS} --- biên dịch thành công đủ 12 route + Middleware (96.8 kB). \\
+Kiểm thử RPC đặt hàng & SQL test \texttt{place\_order()} & \textbf{PASS} --- khóa tồn kho, trừ đúng số lượng, tính \texttt{GIAM10} và trả \texttt{receipt\_token} chuẩn xác. \\
+Đánh giá hiệu năng \& bảo mật & Supabase Advisors & \textbf{PASS} --- 0 lỗi bảo mật, 0 khóa ngoại thiếu index sau migration bổ sung index. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kiểm thử chức năng E2E, bảo mật và Responsive trên trình duyệt}
+Toàn bộ luồng nghiệp vụ được kiểm thử tự động trên trình duyệt tại \texttt{http://localhost:3000} ở cả hai độ phân giải chuẩn: Desktop (\texttt{1440x900}) và Mobile (\texttt{390x844}).
+
+\begin{table}[H]
+\centering
+\caption{Bảng kịch bản và kết quả kiểm thử E2E (TC01--TC06)}
+\label{tab:e2e-test}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}L{1.2cm}L{3.8cm}XL{1.6cm}@{}}
+\toprule
+\textbf{Mã} & \textbf{Kịch bản kiểm thử} & \textbf{Kết quả quan sát thực tế} & \textbf{Trạng thái} \\
+\midrule
+TC01 & Trang chủ Desktop 1440px, tải ảnh \& kiểm tra tràn ngang & Tiêu đề chuẩn \texttt{Aogiaitri.vn}, 16 ảnh tải HTTP 200 (\texttt{naturalWidth > 0}), chiều rộng \texttt{1424.8px <= 1440px}. & \textbf{PASS} \\
+TC02 & Lọc đa điều kiện trên \texttt{/san-pham} \& F5 giữ bộ lọc & Lọc \texttt{Hoodie} + Size \texttt{L} đồng bộ URL \texttt{?category=hoodie-sweater\&size=L} (7 mẫu); tải lại trang vẫn giữ nguyên kết quả. & \textbf{PASS} \\
+TC03 & Chi tiết sản phẩm, biến thể hết hàng \& Modal chọn size & Size \texttt{XL} (\texttt{stock = 0}) bị \texttt{disabled} + nhãn ``Hết hàng''; modal bảng size S--XL hiển thị rõ; thêm Size \texttt{L} mở Cart Drawer. & \textbf{PASS} \\
+TC04 & Áp \texttt{GIAM10}, validate Zod \& đặt hàng COD lên Supabase & Nhập SĐT sai \texttt{12345} báo lỗi Zod tiếng Việt; áp \texttt{GIAM10} giảm \texttt{-64.900 đ} (tổng \texttt{584.100 đ}); tạo thành công đơn \textbf{\texttt{AGT-20265691}} trên Supabase. & \textbf{PASS} \\
+TC05 & Bảo mật Auth Middleware cho \texttt{/admin} và \texttt{/tai-khoan} & Khi chưa đăng nhập tự động chuyển hướng về \texttt{/dang-nhap?next=\%2Fadmin} và \texttt{/dang-nhap?next=\%2Ftai-khoan}. & \textbf{PASS} \\
+TC06 & Responsive Mobile (\texttt{390x844}) trên \texttt{/} và \texttt{/san-pham} & Chiều rộng nội dung \texttt{375.2px <= 390px} (không tràn ngang); Mobile Drawer mở mượt đủ danh mục và liên kết tài khoản. & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Phát hiện lỗi trong kiểm thử và kết quả khắc phục}
+Trong lượt kiểm thử tự động đầu tiên, hệ thống đã ghi nhận 2 lỗi thực tế và được xử lý dứt điểm trước khi nghiệm thu:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Cảnh báo thẻ \texttt{<form>} lồng nhau trên trang \texttt{/thanh-toan} (2 lỗi Console):} Nguyên nhân do component \texttt{CouponBox} đặt thẻ \texttt{<form>} bên trong form thanh toán. \textit{Giải pháp:} Thay bằng \texttt{<div role="group">} kết hợp bắt sự kiện phím \texttt{Enter}.
+  \item \textbf{Cart Drawer chậm cập nhật dòng giảm giá khi bấm áp mã \texttt{GIAM10}:} Nguyên nhân do \texttt{CartDrawer} gọi hàm getter thay vì subscribe trực tiếp \texttt{appliedCouponCode} và \texttt{coupons} từ Zustand. \textit{Giải pháp:} Đăng ký trực tiếp hai trường state này tại \texttt{CartDrawer}, \texttt{/gio-hang} và \texttt{/thanh-toan}.
+\end{enumerate}
+
+\textbf{Kết quả kiểm thử hồi quy (Regression Test):} Sau khi sửa lỗi và biên dịch lại, thao tác áp mã \texttt{GIAM10} trong Cart Drawer cập nhật ngay tức thì \texttt{-64.900 đ} (tổng \texttt{584.100 đ}), đồng thời trang \texttt{/thanh-toan} đạt \textbf{0 lỗi Console} và \textbf{0 request HTTP 404/500}.
+
+\section{Hình ảnh minh chứng kiểm thử thực tế}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{images/test-checkout-1440.png}
+  \caption{Kết quả kiểm thử trang Thanh toán Desktop (1440px) --- hiển thị giảm giá \texttt{GIAM10} (\texttt{-64.900 đ}) và đạt 0 lỗi Console}
+  \label{fig:test-checkout}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.40\textwidth]{images/test-mobile-390.png}
+  \caption{Kết quả kiểm thử Responsive Mobile (390px) trang Danh sách sản phẩm \texttt{/san-pham} --- bố cục 1 cột không tràn ngang}
+  \label{fig:test-mobile}
+\end{figure}
+
+% ==============================================================================
+% CHƯƠNG 6
+% ==============================================================================
+\chapter{Tổng kết và hướng phát triển}
+
+\section{Kết quả đạt được}
+Dự án đã hoàn thành toàn bộ 6 bước theo quy trình kỹ thuật phần mềm, tạo ra ứng dụng thương mại điện tử \textbf{Aogiaitri.vn} hoàn chỉnh từ giao diện người dùng đến cơ sở dữ liệu đám mây Supabase:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Đầy đủ tính năng cốt lõi:} 25 mẫu áo thực tế với 172 biến thể màu/size/SKU, lọc đa điều kiện đồng bộ URL, chọn biến thể kiểm soát tồn kho, áp mã giảm giá, đặt hàng COD/QR nguyên tử và trang quản trị upload ảnh lên Supabase Storage.
+  \item \textbf{Chất lượng mã nguồn và bảo mật cao:} Đạt 0 lỗi ESLint/TypeScript, bật RLS trên 100\% bảng công khai, xác thực JWT bằng \texttt{getClaims()} và có pipeline GitHub Actions CI tự động.
+\end{itemize}
+
+\section{Hướng dẫn triển khai lên tên miền thật \texttt{https://aogiaitri.vn}}
+\begin{enumerate}[leftmargin=*]
+  \item Đăng ký và xác nhận quyền sở hữu tên miền \texttt{aogiaitri.vn} tại nhà cung cấp tên miền \texttt{.vn}.
+  \item Đẩy mã nguồn lên GitHub, kết nối triển khai trên \textbf{Vercel} và khai báo 3 biến môi trường: \texttt{NEXT\_PUBLIC\_SITE\_URL=https://aogiaitri.vn}, \texttt{NEXT\_PUBLIC\_SUPABASE\_URL} và \texttt{NEXT\_PUBLIC\_SUPABASE\_PUBLISHABLE\_KEY}.
+  \item Trỏ bản ghi DNS \texttt{A} (\texttt{@} $\rightarrow$ \texttt{76.76.21.21}) và \texttt{CNAME} (\texttt{www} $\rightarrow$ \texttt{cname.vercel-dns.com}) để kích hoạt HTTPS tự động.
+\end{enumerate}
+
+\section{Hướng phát triển trong tương lai}
+\begin{itemize}[leftmargin=*]
+  \item Tích hợp webhook tự động xác nhận chuyển khoản VietQR (SePay / PayOS) để cập nhật trạng thái đơn hàng tức thì.
+  \item Bổ sung hệ thống đánh giá sao có xác thực đã mua hàng, thông báo email xác nhận đơn tự động và tích hợp API đơn vị vận chuyển (GHN/GHTK).
+\end{itemize}
+
+% ==================== TÀI LIỆU THAM KHẢO ====================
+\begin{thebibliography}{9}
+  \bibitem{nextjs} Vercel Inc., \textit{Next.js 15 App Router Documentation}, \url{https://nextjs.org/docs}, 2026.
+  \bibitem{supabase-ssr} Supabase Inc., \textit{Server-Side Auth for Next.js with @supabase/ssr}, \url{https://supabase.com/docs/guides/auth/server-side/nextjs}, 2026.
+  \bibitem{supabase-rls} Supabase Inc., \textit{Row Level Security \& Postgres Best Practices}, \url{https://supabase.com/docs/guides/database/postgres/row-level-security}, 2026.
+  \bibitem{tailwind} Tailwind Labs, \textit{Tailwind CSS Documentation}, \url{https://tailwindcss.com/docs}, 2026.
+  \bibitem{zod} Colin McDonnell, \textit{Zod --- TypeScript-first schema validation}, \url{https://zod.dev}, 2026.
+\end{thebibliography}
+
+\end{document}
